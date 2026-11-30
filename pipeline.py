@@ -88,3 +88,14 @@ for idx, row in audio_df.iterrows():
 final_df = pd.DataFrame(records)
 final_df.to_csv("music_sentiment_intelligence.csv", index=False)
 print("\nExtraction & NLP Pipeline complete! Saved to: music_sentiment_intelligence.csv")
+
+def compute_lexical_richness(lyrics: str) -> dict:
+    """Compute token count, unique vocabulary size, and Type-Token Ratio (TTR)."""
+    if not lyrics or not lyrics.strip():
+        return {"total_tokens": 0, "unique_tokens": 0, "type_token_ratio": 0.0}
+    tokens = [w.strip(".,!?;:\"'()[]").lower() for w in lyrics.split()]
+    tokens = [w for w in tokens if w.isalpha()]
+    total = len(tokens)
+    unique = len(set(tokens))
+    ttr = round(unique / total, 4) if total > 0 else 0.0
+    return {"total_tokens": total, "unique_tokens": unique, "type_token_ratio": ttr}
