@@ -1,0 +1,5 @@
+,valence,valence,valence,vader_compound,vader_compound,vader_compound,lexical_density,lexical_density,lexical_density,sentiment_divergence,sentiment_divergence,sentiment_divergence,melancholy_index,melancholy_index,melancholy_index
+,mean,std,median,mean,std,median,mean,std,median,mean,std,median,mean,std,median
+artist_name,,,,,,,,,,,,,,,
+Lana Del Rey,0.21,0.076,0.21,0.406,0.918,0.985,0.294,0.04,0.289,-0.492,0.487,-0.742,0.566,0.132,0.541
+Taylor Swift,0.558,0.259,0.558,0.002,1.0,-0.031,0.337,0.067,0.338,0.057,0.558,-0.035,0.437,0.208,0.448
