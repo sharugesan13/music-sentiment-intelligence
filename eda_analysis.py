@@ -109,3 +109,11 @@ ax3.legend(title="Artist", loc="lower left", frameon=True)
 plt.tight_layout()
 plt.savefig("eda_sentiment_quadrants.png", dpi=300)
 print("\nSaved high-resolution chart to: eda_sentiment_quadrants.png")
+
+summary_stats = (
+    df.groupby("artist_name")[["valence", "vader_compound", "lexical_density", "sentiment_divergence", "melancholy_index"]]
+    .agg(["mean", "std", "median"])
+    .round(3)
+)
+summary_stats.to_csv("artist_statistical_summary.csv")
+print("Exported artist_statistical_summary.csv")
