@@ -106,3 +106,26 @@ st.dataframe(
     ]].sort_values(by="sentiment_divergence", ascending=False),
     width="stretch"
 )
+
+st.markdown("---")
+st.subheader("Acoustic Fingerprint Comparison")
+
+acoustic_cols = ["danceability", "energy", "valence", "acousticness"]
+profile_df = (
+    filtered_df.groupby("artist_name")[acoustic_cols]
+    .mean()
+    .reset_index()
+    .melt(id_vars="artist_name", var_name="Audio Feature", value_name="Mean Score")
+)
+
+fig_bar = px.bar(
+    profile_df,
+    x="Audio Feature",
+    y="Mean Score",
+    color="artist_name",
+    barmode="group",
+    color_discrete_map=color_map,
+    height=400
+)
+fig_bar.update_layout(yaxis=dict(range=[0, 1]))
+st.plotly_chart(fig_bar, width="stretch")
